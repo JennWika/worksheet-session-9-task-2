@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from google import genai
 
 # Page configuration
 st.set_page_config(
@@ -124,3 +125,25 @@ with st.expander("View Detailed Sales Data"):
 st.divider()
 st.caption("CHIEMGAU STUDIO. | Internal Sales Dashboard")
 st.caption("Source: AI-generated dummy sales data")
+
+# AI Sales Assistant
+st.divider()
+st.header("AI Sales Assistant")
+
+# Connect to Google Gemini
+client = genai.Client(
+    api_key=st.secrets["GEMINI_API_KEY"]
+)
+
+# Chat input
+question = st.chat_input("Ask the AI assistant...")
+
+if question:
+    with st.chat_message("user"):
+        st.write(question)
+
+    with st.chat_message("assistant"):
+        response = client.models.generate_content(
+            model="gemini-2.5-flash-lite",
+            contents=question
+        )
